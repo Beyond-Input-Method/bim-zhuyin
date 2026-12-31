@@ -1,0 +1,3 @@
+# 手机候选点选即上屏；不改变共享的桌面注音方案或引擎接口。
+patch:
+  engine/processors/@last: express_editor

@@ -1,0 +1,9 @@
+customization:
+  distribution_code_name: ""
+  distribution_version: ""
+  generator: "Rime::SwitcherSettings"
+  modified_time: "Sun Jul  3 15:01:35 2022"
+  rime_version: 1.7.3
+patch:
+  schema_list:
+    - { schema: bpmfmobile }

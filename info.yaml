@@ -1,0 +1,7 @@
+name: 注音・臺灣正體
+author: 飛鍵輸入法團隊
+version: 1.0.0
+use_theme:
+  default: "themes/bim-zhuyin"
+  custom:
+    bopomofo_tw: "themes/bim-zhuyin"
