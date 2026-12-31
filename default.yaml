@@ -13,10 +13,9 @@ switcher:
     - Control+Shift+grave
     - F4
   save_options:
-    - full_shape
     - ascii_punct
-    - simplification
-    - extended_charset
+    - emoji
+    - full_shape
     - zh_hant
     - zh_hans
     - zh_hant_tw

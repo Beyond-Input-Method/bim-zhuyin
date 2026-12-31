@@ -24,19 +24,29 @@ schema:
 
 switches:
   - name: ascii_mode
-    reset: 0
-    states: [ 中文, 西文 ]
-  - name: full_shape
-    states: [ 半角, 全角 ]
+    states: [ 中文輸入, 英文輸入 ]
+    abbrev: [ 中, 英 ]
+  - name: ascii_punct
+    states: [ 中文標點, 英文標點 ]
+    abbrev: [ 。, . ]
   - options:
       - zh_hant
       - zh_hans
       - zh_hant_tw
     states:
       - 傳統漢字
-      - 简化字
+      - 簡化字
       - 臺灣字形
-
+    abbrev:
+      - 傳
+      - 簡
+      - 臺
+  - name: emoji
+    states: [ 關閉表情, 開啟表情 ]
+    abbrev: [ 💀, 😄 ]
+  - name: full_shape
+    states: [ 半形, 全形 ]
+    abbrev: [ 半, 全 ]
 
 engine:
   processors:
@@ -61,6 +71,7 @@ engine:
     - reverse_lookup_translator
     - script_translator
   filters:
+    - simplifier@emoji
     - simplifier@zh_hans
     - simplifier@zh_hant_tw
     - uniquifier
@@ -217,3 +228,9 @@ __patch:
   - grammar:/hant?
   # 用家自選配置
   - bopomofo.custom:/patch?
+
+# Emoji
+emoji:
+  option_name: emoji
+  opencc_config: emoji_tw.json
+  inherit_comment: false
